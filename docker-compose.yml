@@ -1,0 +1,23 @@
+# docker-compose YML
+version: '3.8'
+
+services:
+  db:
+    # usamos a versao Alpine, mais leve
+    image: postgres:15-alpine
+    container_name: db_pg_backend
+    restart: always
+    environment:
+      # O Docker mapeia as variáveis do seu arquivo .env para as variáveis internas do Postgres
+      POSTGRES_USER: ${USER}
+      POSTGRES_PASSWORD: ${PASSWORD}
+      POSTGRES_DB: ${NAME}
+    ports:
+      # mapeia a porta 5432 do container p a porta 5432 da maquina
+      - "${PORT}:5432"
+    volumes:
+      # Volume nomeado: os dados persistem mesmo se o container for reiniciad
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

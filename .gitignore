@@ -1,0 +1,15 @@
+# Ambiente Virtual
+venv/
+.venv/
+env/
+
+# Cache do Python
+__pycache__/
+*.pyc
+
+# Arquivo de Credenciais (Segurança!)
+.env
+
+# Banco de dados locais e IDEs
+.vscode/
+*.db
